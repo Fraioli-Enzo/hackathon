@@ -15,7 +15,7 @@ export default async function Accueil() {
   // Commandes en attente de retrait mémorisées dans le navigateur (cookie)
   let mesCommandes: { _id: unknown; jour?: string; total: number; items: { nom: string; prix: number; qte: number }[] }[] = [];
   try {
-    const brut = cookies().get("cafet-commandes")?.value;
+    const brut = (await cookies()).get("cafet-commandes")?.value;
     if (brut) {
       const ids = JSON.parse(brut);
       if (Array.isArray(ids) && ids.length > 0) {

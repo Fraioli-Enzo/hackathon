@@ -5,8 +5,8 @@ import { ImageUpload } from "@/lib/models/ImageUpload";
 
 // Photo public d'un produit : accessible sans session (catalogue élève).
 // Les images ne changent jamais, cache long.
-export async function GET(_req: NextRequest, { params }: { params: { id: string } }) {
-  const { id } = params;
+export async function GET(_req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
   if (!mongoose.Types.ObjectId.isValid(id)) {
     return new NextResponse("Image introuvable.", { status: 404 });
   }

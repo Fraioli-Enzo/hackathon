@@ -3,7 +3,7 @@ import { connectDB } from "@/lib/db";
 import { Produit } from "@/lib/models/Produit";
 import { getAdminEmail } from "@/lib/auth";
 
-type Params = { params: { id: string } };
+type Params = { params: Promise<{ id: string }> };
 
 export async function PUT(req: NextRequest, { params }: Params) {
   const admin = await getAdminEmail(req);
@@ -58,8 +58,9 @@ export async function PUT(req: NextRequest, { params }: Params) {
       maj.categorie = categorie.trim();
     }
 
+    const { id } = await params;
     await connectDB();
-    const produit = await Produit.findByIdAndUpdate(params.id, maj, { new: true }).lean();
+    const produit = await Produit.findByIdAndUpdate(id, maj, { new: true }).lean();
     if (!produit) {
       return NextResponse.json({ error: "Produit introuvable." }, { status: 404 });
     }
@@ -76,8 +77,9 @@ export async function DELETE(req: NextRequest, { params }: Params) {
     return NextResponse.json({ error: "Non autorisé." }, { status: 401 });
   }
   try {
+    const { id } = await params;
     await connectDB();
-    const produit = await Produit.findByIdAndDelete(params.id).lean();
+    const produit = await Produit.findByIdAndDelete(id).lean();
     if (!produit) {
       return NextResponse.json({ error: "Produit introuvable." }, { status: 404 });
     }

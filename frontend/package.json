@@ -14,10 +14,10 @@
     "@mistralai/mistralai": "^3.5.0",
     "@modelcontextprotocol/sdk": "^1.32.2",
     "bcryptjs": "^2.4.3",
-    "jspdf": "^2.5.2",
+    "jspdf": "^4.2.1",
     "jsqr": "^1.4.0",
-    "mongoose": "^8.7.0",
-    "next": "^14.2.15",
+    "mongoose": "^9.13.3",
+    "next": "^16.5.1",
     "qrcode": "^1.5.4",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
@@ -35,5 +35,13 @@
     "tailwindcss": "^3.4.14",
     "tsx": "^4.19.1",
     "typescript": "^5.6.3"
+  },
+  "overrides": {
+    "dompurify": "^3.5.1"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "fsevents@2.3.3": true,
+    "core-js": false
   }
 }

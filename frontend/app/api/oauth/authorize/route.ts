@@ -17,7 +17,7 @@ export async function GET(req: Request) {
   const scope = p.get("scope") ?? SCOPES.join(" ");
   const resource = p.get("resource") ?? undefined;
 
-  const email = await verifySessionToken(cookies().get(SESSION_COOKIE)?.value);
+  const email = await verifySessionToken((await cookies()).get(SESSION_COOKIE)?.value);
   if (!email) {
     // Pas connecté : on renvoie vers le login admin, puis on revient ici.
     const retour = `${baseUrl()}/api/oauth/authorize?${p.toString()}`;

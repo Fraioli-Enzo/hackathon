@@ -200,23 +200,30 @@ export default function PlanningClient({ creneaux }: { creneaux: CreneauCrepe[] 
                     return (
                       <div
                         key={c._id}
-                        className={`absolute left-1 right-1 rounded-lg px-2 py-1 text-xs overflow-hidden ${
-                          c.annule ? "bg-neutral-200/60 opacity-60" : "bg-cesi-jaune/25"
-                        }`}
-                        style={{ top: pos.top, height: pos.height, minHeight: 28 }}
+                        className="absolute left-1 right-1"
+                        style={{ top: pos.top }}
                         title={`${c.heureDebut} - ${c.heureFin} - ${c.batiment}${c.annule ? " (annulé)" : ""}`}
                       >
-                        <div className="flex items-start justify-between gap-1">
-                          <p className={`font-black leading-tight ${c.annule ? "line-through" : ""}`}>
-                            {c.heureDebut} - {c.heureFin}
-                          </p>
-                          {c.annule && (
-                            <span className="shrink-0 text-[10px] font-bold px-1.5 py-px rounded-full bg-red-500/15 text-red-500">
-                              Annulé
-                            </span>
-                          )}
+                        {/* bloc visuel à la hauteur du créneau */}
+                        <div
+                          className={`rounded-lg px-2 py-1 text-xs overflow-hidden ${
+                            c.annule ? "bg-neutral-200/60 opacity-60" : "bg-cesi-jaune/25"
+                          }`}
+                          style={{ height: pos.height, minHeight: 28 }}
+                        >
+                          <div className="flex items-start justify-between gap-1">
+                            <p className={`font-black leading-tight ${c.annule ? "line-through" : ""}`}>
+                              {c.heureDebut} - {c.heureFin}
+                            </p>
+                            {c.annule && (
+                              <span className="shrink-0 text-[10px] font-bold px-1.5 py-px rounded-full bg-red-500/15 text-red-500">
+                                Annulé
+                              </span>
+                            )}
+                          </div>
+                          <p className="text-muted leading-tight">{c.batiment}</p>
                         </div>
-                        <p className="text-muted leading-tight">{c.batiment}</p>
+                        {/* lien en dessous du bloc : jamais coupé même si le créneau est court */}
                         <LienIcs id={c._id} />
                       </div>
                     );

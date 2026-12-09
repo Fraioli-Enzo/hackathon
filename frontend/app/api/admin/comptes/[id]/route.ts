@@ -4,7 +4,7 @@ import { Admin } from "@/lib/models/Admin";
 import { getAdminEmail } from "@/lib/auth";
 import { emailAdminPrincipal } from "@/lib/env";
 
-type Params = { params: { id: string } };
+type Params = { params: Promise<{ id: string }> };
 
 export async function DELETE(req: NextRequest, { params }: Params) {
   const admin = await getAdminEmail(req);
@@ -12,8 +12,9 @@ export async function DELETE(req: NextRequest, { params }: Params) {
     return NextResponse.json({ error: "Non autorisé." }, { status: 401 });
   }
   try {
+    const { id } = await params;
     await connectDB();
-    const cible = await Admin.findById(params.id).lean();
+    const cible = await Admin.findById(id).lean();
     if (!cible) {
       return NextResponse.json({ error: "Compte introuvable." }, { status: 404 });
     }
@@ -24,7 +25,7 @@ export async function DELETE(req: NextRequest, { params }: Params) {
     if (cible.email === admin) {
       return NextResponse.json({ error: "Tu ne peux pas supprimer ton propre compte." }, { status: 403 });
     }
-    await Admin.findByIdAndDelete(params.id);
+    await Admin.findByIdAndDelete(id);
     return NextResponse.json({ ok: true });
   } catch (e) {
     console.error("DELETE /api/admin/comptes/[id]", e);

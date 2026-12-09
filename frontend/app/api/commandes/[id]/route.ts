@@ -4,7 +4,7 @@ import { Commande } from "@/lib/models/Commande";
 import { Produit } from "@/lib/models/Produit";
 import { getAdminEmail } from "@/lib/auth";
 
-type Params = { params: { id: string } };
+type Params = { params: Promise<{ id: string }> };
 
 export async function PATCH(req: NextRequest, { params }: Params) {
   const admin = await getAdminEmail(req);
@@ -12,6 +12,7 @@ export async function PATCH(req: NextRequest, { params }: Params) {
     return NextResponse.json({ error: "Non autorisé." }, { status: 401 });
   }
   try {
+    const { id } = await params;
     const { statut, paye } = await req.json();
     const maj: { statut?: string; paye?: boolean } = {};
     if (statut === "en_attente" || statut === "recuperee") {
@@ -24,7 +25,7 @@ export async function PATCH(req: NextRequest, { params }: Params) {
       return NextResponse.json({ error: "Rien à mettre à jour." }, { status: 400 });
     }
     await connectDB();
-    const commande = await Commande.findByIdAndUpdate(params.id, maj, { new: true }).lean();
+    const commande = await Commande.findByIdAndUpdate(id, maj, { new: true }).lean();
     if (!commande) {
       return NextResponse.json({ error: "Commande introuvable." }, { status: 404 });
     }
@@ -41,8 +42,9 @@ export async function DELETE(req: NextRequest, { params }: Params) {
     return NextResponse.json({ error: "Non autorisé." }, { status: 401 });
   }
   try {
+    const { id } = await params;
     await connectDB();
-    const commande = await Commande.findById(params.id).lean();
+    const commande = await Commande.findById(id).lean();
     if (!commande) {
       return NextResponse.json({ error: "Commande introuvable." }, { status: 404 });
     }
@@ -61,7 +63,7 @@ export async function DELETE(req: NextRequest, { params }: Params) {
         }
       }
     }
-    await Commande.findByIdAndDelete(params.id);
+    await Commande.findByIdAndDelete(id);
     return NextResponse.json({ ok: true });
   } catch (e) {
     console.error("DELETE /api/commandes/[id]", e);

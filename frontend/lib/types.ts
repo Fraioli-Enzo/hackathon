@@ -99,3 +99,13 @@ export type Recap = {
   recuperees: number;
   stockRestant: { nom: string; stock: number; image?: string }[];
 };
+
+export type CreneauCrepe = {
+  _id: string;
+  jour?: "Lundi" | "Mardi" | "Mercredi" | "Jeudi" | "Vendredi";
+  date?: string; // ISO date (ponctuel)
+  heureDebut: string;
+  heureFin: string;
+  batiment: "Orion" | "Antares";
+  annule?: boolean;
+};
